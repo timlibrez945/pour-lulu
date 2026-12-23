@@ -811,7 +811,7 @@ const tourEnd=()=>{if($('tour').hidden)return;$('ta').hidden=false;$('bc').hidde
 const goAnniv=async()=>{if(AN.busy)return;AN.busy=true;const p=$('awt').querySelector('p'),t=p.textContent;try{p.textContent='Un instant…';await anLoad();p.textContent=t}catch(_){p.textContent='Pas de réseau. Réessaie dans un instant.';AN.busy=false;return}AN.busy=false;AN.pass=true;anFont();anBuild();page('anniv');confet()};
 $('hn').onclick=()=>page('noel');$('ha').onclick=()=>{page('aw');if(Date.now()>=B||AN.pass)goAnniv()};$('mb').onclick=goHome;
 $('acd').onclick=()=>{GT.mode='an';$('gmsg').textContent='Réservé aux lutins autorisés.';$('gpad').hidden=false;$('gkeys').firstChild.focus({preventScroll:true})};
-const anKey=v=>(+v*7919+104729)%99991===49944;
+const anKey=v=>(+v*7919+104729)%99991===11394;
 goHome();
 }
 </script>
