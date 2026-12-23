@@ -667,7 +667,7 @@ const now=new Date(),n=Math.round((new Date(2027,1,9)-new Date(now.getFullYear()
 if(n>0){const b=document.createElement('b');b.textContent=n;c.append(b,n>1?'jours avant le départ':'jour avant le départ')}else c.textContent=n===0?'C’est aujourd’hui !':'Un beau souvenir à deux.';
 // Deux menus et page d'anniversaire (le contenu est chargé à part, brouillé)
 const AN={data:null,ok:new Set(),raf:0,cars:[],tour:null};try{AN.ok=new Set(JSON.parse(localStorage.getItem('lulu27')||'[]'))}catch(_){}
-const anLoad=async()=>{if(AN.data)return;const b=Uint8Array.from(atob((await(await fetch('b.json')).json()).d),c=>c.charCodeAt(0));let a=0x5A17C3;for(let i=0;i<b.length;i++){a=Number((BigInt(a)*1103515245n+12345n)&0x7fffffffn);b[i]^=(a>>16)&255}AN.data=JSON.parse(new TextDecoder().decode(b))};
+const anLoad=async()=>{if(AN.data)return;const b=Uint8Array.from(atob((await(await fetch('b.json',{cache:'no-cache'})).json()).d),c=>c.charCodeAt(0));let a=0x5A17C3;for(let i=0;i<b.length;i++){a=Number((BigInt(a)*1103515245n+12345n)&0x7fffffffn);b[i]^=(a>>16)&255}AN.data=JSON.parse(new TextDecoder().decode(b))};
 const anFont=()=>{if($('anf'))return;const l=document.createElement('link');l.id='anf';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Dosis:wght@500;600&family=Kaushan+Script&display=swap';document.head.append(l)};
 const miniCar=()=>{const c=$('fcar').cloneNode(true);c.removeAttribute('id');c.removeAttribute('transform');c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));return c.innerHTML};
 const pinS='<svg class="pin" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 26v16" stroke="#8a8f94" stroke-width="3"/><path fill="#b5412f" d="M8 4h18l-2 12 6 8H4l6-8z"/><path fill="#d1604d" d="M8 4h9v20H4l6-8z"/></svg>';
